@@ -1,4 +1,4 @@
-Welcome to the ch2-sparta-logistics wiki!
+아래는 각 도메인 서비스별 세부사항에 대한 내용입니다.
 
 # 🗃️ 1. Auth
 
@@ -418,7 +418,8 @@ Config Server config-repo 디렉토리 안 `order-service-local.yml` YML 설정 
 <p><a href="http://localhost:19097/api/v1/products/swagger-ui/index.html">Product_Swagger</a></p>
 <h2>실행 방법</h2>
 <h3>Config Server 적용 안 하는 경우</h3>
-<pre><code class="language-yaml">spring:
+<pre><code class="language-yaml">
+spring:
   application:
     name: product-service
   data:
@@ -465,10 +466,12 @@ springdoc:
     path: /api/v1/products/v3/api-docs
   swagger-ui:
     path: /api/v1/products/swagger-ui.html
-</code></pre>
+</code>
+</pre>
 <p>위 내용을 Product Application application.yml에 작성 후 실행</p>
 <h3>Config Server 적용</h3>
-<pre><code class="language-yaml">spring:
+<pre><code class="language-yaml">
+spring:
   application:
     name: product-service #이름 지정
   profiles:
@@ -480,7 +483,6 @@ springdoc:
       discovery:
         enabled: true
         service-id: config-server #Config Server 이름
-
 # &lt;http://localhost:19097/actuator/refresh&gt; 사용을 위한 설정
 # 코드 내 @RefreshScope 적용 필요
 management:

@@ -817,3 +817,79 @@ eureka:
 위 내용을 Company Application application.yml에 작성
 
 Config Server config-repo 디렉토리 안 `company-service-local.yml` YML 설정 코드 작성 후 Config Server와 같이 실행
+# 🗃️ 8. AI
+
+## Info
+
+GEMINI를 활용해 최종 발송 시한을 예측한 정보를 제공합니다.
+
+- Product Application 기능
+    - GEMINI 호출
+
+## End Point
+
+기능 | Method | URI         | 참고
+-- | -- |-------------| -
+상품 생성 | POST | /api/v1/api |
+
+## Link
+
+[API_명세서](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)  
+[AI_Swagger](http://localhost:19099/swagger-ui/index.html)
+
+## 실행 방법
+
+### Config Server 적용 안 하는 경우
+
+```yaml
+spring:
+  application:
+    name: ai-service
+server:
+  port: 19099
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:19090/eureka/
+
+gemini:
+  api:
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
+    key: key #GEMINI KEY 발급
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 5
+        slowCallRateThreshold: 100
+        slowCallDurationThreshold: 60000
+        failureRateThreshold: 50
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 20s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+openai:
+  api:
+    url: https://api.openai.com/v1/chat/completions
+    key: key #GPT key 발급
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+```

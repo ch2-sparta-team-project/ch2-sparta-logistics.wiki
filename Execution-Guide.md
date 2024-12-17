@@ -95,6 +95,17 @@ docker-compose up -d
 -   브라우저 또는 API 클라이언트(예: Postman)를 사용하여 애플리케이션 endpoint 접근이 가능한지 확인합니다.
 
 ## 7. 추가 DB 입력 정보
+* database는 service별로 사용하며 분산 db가 아닌 스키마로 나누어집니다.
+```sql
+create database sparta_logistics_auth
+create database sparta_logistics_company
+create database sparta_logistics_delivery
+create database sparta_logistics_hub
+create database sparta_logistics_order
+create database sparta_logistics_product
+create database sparta_logistics_slack
+```
+* 초기 ddl-auth 설정은 create 입니다.
 * 정상적인 실행을 위해서는 초기 DB 정보가 필요하며 아래는 데이터의 Insert Query 입니다.
 * 서비스 사용 용도에 맞게 커스텀하여 사용할 수 있습니다.
 

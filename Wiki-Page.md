@@ -236,14 +236,14 @@ Delivery 애플리케이션은 주문 생성 및 주문 정보를 관리하는 �
 
 ## End Point
 
-| 기능 | Method | URI | 참고 |
-| --- | --- | --- | --- |
-| 주문 생성 | POST | /api/v1/orders |  |
-| 주문 조회 | GET | /api/v1/orders/{orderId} |  |
-| 주문 목록 조회 | GET | /api/v1/orders |  |
-| 주문 수정 | PUT | /api/v1/orders/{orderId} |  |
-| 주문 삭제 | DELETE | /api/v1/orders/{orderId} |  |
-| 주문 취소 | PATCH | /api/v1/orders/{orderId} |  |
+기능 | Method | URI | 참고
+-- | -- | -- | --
+배송 생성 | POST | /api/v1/deliveries |  
+배송 매니저 생성 | POST | /api/v1/delivery-managers |  
+배송 매니저 조회 | GET | /api/v1/delivery-managers/{id} |  
+배송 매니저 수정 | PATCH | /api/v1/delivery-managers/{id} |  
+배송 매니저 삭제 | DELETE | /api/v1/delivery-managers/{id} |  
+
 
 ## Table 명세서
 

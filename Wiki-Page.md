@@ -255,12 +255,7 @@ Delivery 애플리케이션은 주문 생성 및 주문 정보를 관리하는 �
 | FK (p_hub) | 출발 허브 id | source_hub_id | UUID | N |  |
 | FK (p_hub) | 도착 허브 id | destination_hub_id | UUID | N |  |
 | FK (p_order) | 주문id | order_id | UUID | N |  |
-|  | 배송 상태 | status | VARCHAR | N | `WAITING_AT_HUB`
-`MOVING_TO_HUB`
-`ARRIVED_AT_HUB`
-`MOVING_TO_COMPANY`
-`DELIVERED`
-`RETURNED` |
+|  | 배송 상태 | status | VARCHAR | N | `WAITING_AT_HUB``MOVING_TO_HUB``ARRIVED_AT_HUB``MOVING_TO_COMPANY``DELIVERED``RETURNED` |
 |  | 도착 주소 | address | VARCHAR | N |  |
 |  | 수령인 이름 | recipient_name | VARCHAR | N |  |
 |  | 수령인 slack id | recipient_slack_id | VARCHAR | N |  |
@@ -273,11 +268,8 @@ Delivery 애플리케이션은 주문 생성 및 주문 정보를 관리하는 �
 | --- | --- | --- | --- | --- | --- |
 | PK | user_id | id | UUID | N |  |
 | FK (p_hub) | hub_id | hub_id | UUID | N |  |
-|  | 배송 담당자 타입 | role | VARCHAR | N | `HUB_DELIVERY_MANAGER`
-`COMPANY_DELIVERY_MANAGER` |
-|  | 배송 담당자 상태 | status | VARCHAR | N | `IN_DELIVERY`
-`IN_RESTING
-NO_WORK` |
+|  | 배송 담당자 타입 | role | VARCHAR | N | `HUB_DELIVERY_MANAGER``COMPANY_DELIVERY_MANAGER` |
+|  | 배송 담당자 상태 | status | VARCHAR | N | `IN_DELIVERY``IN_RESTING "NO_WORK` |
 |  | 배송 순번 | turn | INTEGER | N |  |
 
 ## p_delivery_hub_to_hub_route

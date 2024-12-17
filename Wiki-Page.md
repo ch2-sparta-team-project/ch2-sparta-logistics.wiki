@@ -27,7 +27,7 @@ Auth 애플리케이션은 사용자의 로그인, 회원가입 등 유저를 �
 
 ## ERD
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/3f8fa473-ab8f-4f2a-ade5-874a8da8876a/image.png)
+![image](https://github.com/user-attachments/assets/bef0902e-7615-4b58-a975-93466e3a8fc0)
 
 ## End Point
 
@@ -90,7 +90,7 @@ Order 애플리케이션은 주문 생성 및 주문 정보를 관리하는 기�
 
 ## ERD
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/0d093b12-1127-469c-be97-41c0b2221f1c/image.png)
+![image](https://github.com/user-attachments/assets/8e195d39-424a-43c2-bd27-6b57c539748a)
 
 ## End Point
 
@@ -386,222 +386,34 @@ eureka:
 위 내용을 Order Application application.yml에 작성 
 
 Config Server config-repo 디렉토리 안 `order-service-local.yml` YML 설정 코드 작성 후 Config Server와 같이 실행
-
-<html>
-<body>
-<!--StartFragment--><h1>🗃️ 4. Product</h1>
-<h2>Info</h2>
-<p>Product 애플리케이션은 상품을 등록 및 정보를 관리하는 기능을 제공합니다.</p>
-<ul>
-<li>Product Application 기능
-<ul>
-<li>상품 CRUD</li>
-<li>상품 검색 및 정렬</li>
-</ul>
-</li>
-</ul>
-<h2>ERD</h2>
-<p><a href="https://github.com/user-attachments/assets/6ba64be2-9cf8-4fbe-af04-a12ca333c301">https://github.com/user-attachments/assets/6ba64be2-9cf8-4fbe-af04-a12ca333c301</a></p>
-<h2>End Point</h2>
-
-기능 | Method | URI | 참고
--- | -- | -- | --
-상품 생성 | POST | /api/v1/proudcts |  
-상품 조회 | GET | /api/v1/products/{productId} |  
-상품 목록 조회 | GET | /api/v1/products | reqeust param API 명세서 참고
-상품 수정 | PUT | /api/v1/products/{productId} |  
-상품 삭제 | DELETE | /api/v1/products/{productId} |  
-
-
-<h2>Link</h2>
-<p><a href="https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21">API_명세서</a></p>
-<p><a href="http://localhost:19097/api/v1/products/swagger-ui/index.html">Product_Swagger</a></p>
-<h2>실행 방법</h2>
-<h3>Config Server 적용 안 하는 경우</h3>
-<pre><code class="language-yaml">
-spring:
-  application:
-    name: product-service
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      password: systempass
-  datasource:
-    url: jdbc:postgresql://localhost:5432/sparta_logistics_product
-    username: postgres
-    password: password
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-
-server:
-  port: 19097
-
-eureka:
-  client:
-    service-url:
-      defaultZone: &lt;http://localhost:19090/eureka/&gt;
-service:
-  header:
-    id: userId #FeignClient 호출 시 추가할 헤더 값(어드민) 환경변수 처리
-    username: username
-    role : role
-
-management:
-  zipkin:
-    tracing:
-      endpoint: &quot;&lt;http://localhost:9411/api/v2/spans&gt;&quot;
-  tracing:
-    sampling:
-      probability: 1.0
-
-springdoc:
-  api-docs:
-    path: /api/v1/products/v3/api-docs
-  swagger-ui:
-    path: /api/v1/products/swagger-ui.html
-</code>
-</pre>
-<p>위 내용을 Product Application application.yml에 작성 후 실행</p>
-<h3>Config Server 적용</h3>
-<pre><code class="language-yaml">
-spring:
-  application:
-    name: product-service #이름 지정
-  profiles:
-    active: local #Config YML dev, local.... 선택
-  config:
-    import: &quot;configserver:&quot; #Config YML Import 지정
-  cloud:
-    config:
-      discovery:
-        enabled: true
-        service-id: config-server #Config Server 이름
-# &lt;http://localhost:19097/actuator/refresh&gt; 사용을 위한 설정
-# 코드 내 @RefreshScope 적용 필요
-management:
-  endpoints:
-    web:
-      exposure:
-        include: refresh
-
-eureka:
-  client:
-    service-url:
-      defaultZone: &lt;http://localhost:19090/eureka/&gt;
-</code></pre>
-<p>위 내용을 Product Application application.yml에 작성</p>
-<p>Config Server config-repo 디렉토리 안 <code>product-service-local.yml</code> YML 설정 코드 작성 후 Config Server와 같이 실행</p>
-<!-- notionvc: e2b7c171-289c-4bf3-9a26-56de49c5040d --><!--EndFragment-->
-</body>
-</html>
-
-# 🗃️ 5. Slack
-
-## Info
-
-Slack 애플리케이션은 Slack 채널 안에 있는 특정 유저 혹은 채널에
-
-봇을 통해 메세지를 보내는 기능입니다.
-
-- Order Application 기능
-    - Slack Message Create, Delete, Read
-    - Slack Direct Message
-
-## 주요 로직
-
-- Chat 기능
-    - Bot을 통해 원하는 채널에 원하는 메세지를 보낸다.
-- DM 기능
-    - 사용자의 Token값에서 SlackID를 통해 DM을 발신한다.
-    - DM내용은 사용자가 지정할 수 있다.
-- Message 삭제
-    - isDeleted로 메세지를 삭제한다.
-- Message 조회
-    - 지금까지 보내진 메세지를 isDeleted를 기준으로 조회한다.
-
-## ERD
-
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/e9694159-bb47-429f-a4b5-94f887d5cc4f/image.png)
-
-## End Point
-
-| 기능 | Method | URI | 참고 |
-| --- | --- | --- | --- |
-| DM 발신 | POST | /api/v1/slack/DM |  |
-| Chat 발신 | POST | /api/v1/slack/notice |  |
-| 전체 메세지 조회 | GET | /api/v1/slack |  |
-| 삭제된 메세지 조회 | GET | /api/v1/slack/deletedList |  |
-| 메세지 삭제 | DELETE | /api/v1/slack/{Id} |  |
-
-## Table 명세서
-
-| 키 | 논리 | 물리 | 타입 | Null 허용 | 코멘트 |
-| --- | --- | --- | --- | --- | --- |
-| PK | id | id | UUID | N |  |
-|  | 삭제 여부 | isDeleted | boolean | N |  |
-|  | 발신 여부 | isSend | boolean | N |  |
-|  | 메세지 | message | TEXT | N |  |
-|  | 보낸 시간 | sendTime | TIME | N |  |
-|  | slackId(email) | slackId | VARCHAR | N |  |
-| FK | userId | userId | UUID | N |  |
-|  | 유저 이름 | userName | VARCHAR | Y |  |
-
-## Link
-
-[[API_명세서](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)
-
-## 실행 방법
-
-Slack에서 발급 받은 slack: token 값을 application.yml에 삽입 후 실행
-
-모든 API는 로그인 시 발급받은 JWT를 사용# 🗃️Product
+# 🗃️ 4. Product
 
 ## Info
 
 Product 애플리케이션은 상품을 등록 및 정보를 관리하는 기능을 제공합니다.
 
 - Product Application 기능
-    - 상품 CRUD
-    - 상품 검색 및 정렬
+  - 상품 CRUD
+  - 상품 검색 및 정렬
 
 ## ERD
 
-https://github.com/user-attachments/assets/6ba64be2-9cf8-4fbe-af04-a12ca333c301
+![image](https://github.com/user-attachments/assets/fd6df804-0f03-4392-b9cc-4cccf3454975)
 
 ## End Point
 
-| 기능 | Method | URI | 참고 |
-| --- | --- | --- | --- |
-| 상품 생성 | POST | /api/v1/proudcts |  |
-| 상품 조회 | GET | /api/v1/products/{productId} |  |
-| 상품 목록 조회 | GET | /api/v1/products | reqeust param API 명세서 참고 |
-| 상품 수정 | PUT | /api/v1/products/{productId} |  |
-| 상품 삭제 | DELETE | /api/v1/products/{productId} |  |
-
-## Table 명세서
-
-| 키 | 논리 | 물리 | 타입 | Null 허용 | 코멘트 |
-| --- | --- | --- | --- | --- | --- |
-| PK | id | id | UUID | N |  |
-| FK (p_company) | 업체 id | company_id | UUID | N |  |
-| FK (p_hub) | 허브 id | hub_id | UUID | N |  |
-|  | 이름 | name | VARCHAR | N |  |
-|  | 재고 | stock | INTEGER | N |  |
-|  | 상품 이미지 | image_url | VARCHAR | N |  |
-|  | 가격 | price | BIGINT | N |  |
+기능 | Method | URI | 참고
+-- | -- | -- | --
+상품 생성 | POST | /api/v1/proudcts |  
+상품 조회 | GET | /api/v1/products/{productId} |  
+상품 목록 조회 | GET | /api/v1/products | reqeust param API 명세서 참고
+상품 수정 | PUT | /api/v1/products/{productId} |  
+상품 삭제 | DELETE | /api/v1/products/{productId} |  
 
 ## Link
 
-[[API_명세서](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)
-
-[[Product_Swagger](http://localhost:19097/api/v1/products/swagger-ui/index.html)](http://localhost:19097/api/v1/products/swagger-ui/index.html)
+[API_명세서](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)  
+[Product_Swagger](http://localhost:19097/api/v1/products/swagger-ui/index.html)
 
 ## 실행 방법
 
@@ -640,7 +452,7 @@ service:
   header:
     id: userId #FeignClient 호출 시 추가할 헤더 값(어드민) 환경변수 처리
     username: username
-    role : role
+    role: role
 
 management:
   zipkin:
@@ -657,38 +469,63 @@ springdoc:
     path: /api/v1/products/swagger-ui.html
 ```
 
-위 내용을 Product Application application.yml에 작성 후 실행
+# 🗃️ 5. Slack
 
-### Config Server 적용
+## Info
 
-```yaml
-spring:
-  application:
-    name: product-service #이름 지정
-  profiles:
-    active: local #Config YML dev, local.... 선택
-  config:
-    import: "configserver:" #Config YML Import 지정
-  cloud:
-    config:
-      discovery:
-        enabled: true
-        service-id: config-server #Config Server 이름
+Slack 애플리케이션은 Slack 채널 안에 있는 특정 유저 혹은 채널에
 
-# http://localhost:19097/actuator/refresh 사용을 위한 설정
-# 코드 내 @RefreshScope 적용 필요
-management:
-  endpoints:
-    web:
-      exposure:
-        include: refresh
+봇을 통해 메세지를 보내는 기능입니다.
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:19090/eureka/
-```
+- Order Application 기능
+    - Slack Message Create, Delete, Read
+    - Slack Direct Message
 
-위 내용을 Product Application application.yml에 작성 
+## 주요 로직
 
-Config Server config-repo 디렉토리 안 `product-service-local.yml` YML 설정 코드 작성 후 Config Server와 같이 실행
+- Chat 기능
+    - Bot을 통해 원하는 채널에 원하는 메세지를 보낸다.
+- DM 기능
+    - 사용자의 Token값에서 SlackID를 통해 DM을 발신한다.
+    - DM내용은 사용자가 지정할 수 있다.
+- Message 삭제
+    - isDeleted로 메세지를 삭제한다.
+- Message 조회
+    - 지금까지 보내진 메세지를 isDeleted를 기준으로 조회한다.
+
+## ERD
+
+![image](https://github.com/user-attachments/assets/8895f04e-5c0c-42c7-9fda-6f123ea7af50)
+
+## End Point
+
+| 기능 | Method | URI | 참고 |
+| --- | --- | --- | --- |
+| DM 발신 | POST | /api/v1/slack/DM |  |
+| Chat 발신 | POST | /api/v1/slack/notice |  |
+| 전체 메세지 조회 | GET | /api/v1/slack |  |
+| 삭제된 메세지 조회 | GET | /api/v1/slack/deletedList |  |
+| 메세지 삭제 | DELETE | /api/v1/slack/{Id} |  |
+
+## Table 명세서
+
+| 키 | 논리 | 물리 | 타입 | Null 허용 | 코멘트 |
+| --- | --- | --- | --- | --- | --- |
+| PK | id | id | UUID | N |  |
+|  | 삭제 여부 | isDeleted | boolean | N |  |
+|  | 발신 여부 | isSend | boolean | N |  |
+|  | 메세지 | message | TEXT | N |  |
+|  | 보낸 시간 | sendTime | TIME | N |  |
+|  | slackId(email) | slackId | VARCHAR | N |  |
+| FK | userId | userId | UUID | N |  |
+|  | 유저 이름 | userName | VARCHAR | Y |  |
+
+## Link
+
+[[API_명세서](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)](https://www.notion.so/API-cfb5b37f6580488ebb1cac5903333a56?pvs=21)
+
+## 실행 방법
+
+Slack에서 발급 받은 slack: token 값을 application.yml에 삽입 후 실행
+
+모든 API는 로그인 시 발급받은 JWT를 사용
